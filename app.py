@@ -102,8 +102,8 @@ def carregar_dados():
         ])
     else:
         df["VALOR"] = pd.to_numeric(df["VALOR"], errors="coerce").fillna(0)
-        df["DATA"] = pd.to_datetime(df["DATA"], errors="coerce").dt.date
-        df["DATA PAGTO"] = pd.to_datetime(df["DATA PAGTO"], errors="coerce").dt.date
+        df["DATA"] = pd.to_datetime(df["DATA"], dayfirst=True, errors="coerce").dt.date
+        df["DATA PAGTO"] = pd.to_datetime(df["DATA PAGTO"], dayfirst=True, errors="coerce").dt.date
     return df
 
 def salvar_linha(linha: list):
@@ -169,7 +169,6 @@ if st.session_state.pagina == "registrar":
     hospitais_map = get_hospitais_atuais()
     lista_hospitais = list(hospitais_map.keys())
 
-    # Todos os campos soltos, na ordem certa, sem st.form
     data = st.date_input("📅 Data do Atendimento", value=date.today(), key="f_data")
 
     hospital_sel = st.selectbox("🏥 Hospital", lista_hospitais, key="f_hospital")
